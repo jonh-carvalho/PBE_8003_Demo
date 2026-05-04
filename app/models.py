@@ -16,11 +16,3 @@ class Pedido(models.Model):
 
     def __str__(self):
         return f"{self.quantidade} x {self.produto.nome} - {self.data_pedido.strftime('%Y-%m-%d %H:%M:%S')}"
-
-class Categoria(models.Model):
-    nome = models.CharField(max_length=100, unique=True)
-    many_to_many = models.ManyToManyField(Produto, through='ProdutoCategoria')
-    
-    def __str__(self):
-        return self.nome
-
